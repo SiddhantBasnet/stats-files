@@ -2,6 +2,7 @@ const config = window.STATS_CONFIG;
 const setSelect = document.querySelector("#set-select");
 const fileInput = document.querySelector("#file-input");
 const uploadButton = document.querySelector("#upload-button");
+const selectedFilesList = document.querySelector("#selected-files");
 const refreshButton = document.querySelector("#refresh-button");
 const downloadButton = document.querySelector("#download-button");
 const downloadAllButton = document.querySelector("#download-all-button");
@@ -28,6 +29,13 @@ function bytes(value = 0) {
   if (value < 1024) return `${value} B`;
   if (value < 1024 ** 2) return `${(value / 1024).toFixed(1)} KB`;
   return `${(value / 1024 ** 2).toFixed(1)} MB`;
+}
+
+function renderSelectedFiles() {
+  const files = [...fileInput.files];
+  selectedFilesList.innerHTML = files.map(file =>
+    `<div class="selected-file">${file.name.replaceAll("&", "&amp;").replaceAll("<", "&lt;")} (${bytes(file.size)})</div>`
+  ).join("");
 }
 
 function objectUrl(file) {
@@ -81,6 +89,7 @@ async function uploadFiles() {
       if (!response.ok) throw new Error(`Upload failed for ${file.name}.`);
     }
     fileInput.value = "";
+    renderSelectedFiles();
     status.textContent = `${files.length} file${files.length === 1 ? "" : "s"} uploaded successfully.`;
     await listFiles();
   } catch (error) {
@@ -117,6 +126,7 @@ async function runDownload(files) {
 }
 
 setSelect.addEventListener("change", () => listFiles().catch(error => status.textContent = error.message));
+fileInput.addEventListener("change", renderSelectedFiles);
 refreshButton.addEventListener("click", () => listFiles().catch(error => status.textContent = error.message));
 uploadButton.addEventListener("click", uploadFiles);
 downloadButton.addEventListener("click", () => {
