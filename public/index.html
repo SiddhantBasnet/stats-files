@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistics Files</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Statistics practical resources</p>
+      <h1>Notes and file exchange</h1>
+      <p>The organized notes download starts automatically. You can restart it below.</p>
+      <a id="notes-download" class="button secondary" href="./statistics-notes.zip" download>Download organized notes</a>
+    </header>
+
+    <section aria-labelledby="exchange-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Shared files</p>
+          <h2 id="exchange-title">Question sets A–E</h2>
+        </div>
+        <label>Question set
+          <select id="set-select">
+            <option value="set-a">Set A</option>
+            <option value="set-b">Set B</option>
+            <option value="set-c">Set C</option>
+            <option value="set-d">Set D</option>
+            <option value="set-e">Set E</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="upload-panel">
+        <label class="file-picker">
+          <span>Choose files</span>
+          <input id="file-input" type="file" multiple>
+        </label>
+        <button id="upload-button" type="button">Upload files</button>
+        <p id="upload-status" class="status" role="status"></p>
+      </div>
+
+      <div class="file-toolbar">
+        <button id="refresh-button" class="secondary" type="button">Refresh</button>
+        <button id="download-button" type="button" title="Click for selected files; double-click for every file">Download selected</button>
+        <button id="download-all-button" class="secondary" type="button">Download all</button>
+      </div>
+      <p class="hint">Select individual files, or use Download all to receive the complete set as one ZIP.</p>
+      <div id="file-list" class="file-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
